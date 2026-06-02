@@ -1,0 +1,53 @@
+{
+  "lang": "de",
+  "sentences": [
+    {
+      "id": "de-001",
+      "text": "Guten Tag, wie geht es Ihnen?",
+      "difficulty": "easy",
+      "translation": "Good day, how are you?"
+    },
+    {
+      "id": "de-002",
+      "text": "Ich lerne jeden Tag ein bisschen Deutsch.",
+      "difficulty": "easy",
+      "translation": "I learn a little German every day."
+    },
+    {
+      "id": "de-003",
+      "text": "Können Sie das bitte wiederholen?",
+      "difficulty": "medium",
+      "translation": "Can you please repeat that?"
+    },
+    {
+      "id": "de-004",
+      "text": "Das Wetter ist heute wirklich schön.",
+      "difficulty": "medium",
+      "translation": "The weather is really nice today."
+    },
+    {
+      "id": "de-005",
+      "text": "Entschuldigung, ich habe Sie nicht verstanden.",
+      "difficulty": "medium",
+      "translation": "Sorry, I did not understand you."
+    },
+    {
+      "id": "de-006",
+      "text": "Wo ist der nächste Bahnhof, bitte?",
+      "difficulty": "hard",
+      "translation": "Where is the nearest train station, please?"
+    },
+    {
+      "id": "de-007",
+      "text": "Ich möchte einen Tisch für zwei Personen reservieren.",
+      "difficulty": "hard",
+      "translation": "I would like to reserve a table for two people."
+    },
+    {
+      "id": "de-008",
+      "text": "Die Aussprache ist sehr wichtig beim Sprachenlernen.",
+      "difficulty": "hard",
+      "translation": "Pronunciation is very important when learning languages."
+    }
+  ]
+}

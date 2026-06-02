@@ -1,0 +1,108 @@
+{
+  "language": "de",
+  "difficulty_order": ["hard", "medium", "easy"],
+  "sounds": [
+    {
+      "id": "ch",
+      "name": "CH-Laut",
+      "patterns": ["ch"],
+      "difficulty": "hard",
+      "description": "Soft /ç/ (ich) or hard /x/ (Bach) — context changes the sound.",
+      "tip": "After e, i, ä, ö, ü say ‘ich’. After a, o, u, au say a harder ‘Bach’ sound."
+    },
+    {
+      "id": "sch",
+      "name": "SCH",
+      "patterns": ["sch"],
+      "difficulty": "medium",
+      "description": "Like English ‘sh’ in ‘ship’.",
+      "tip": "Round lips slightly: ‘sch’ as in ‘Schule’."
+    },
+    {
+      "id": "ü",
+      "name": "Ü",
+      "patterns": ["ü"],
+      "difficulty": "hard",
+      "description": "Front rounded vowel — no exact English equivalent.",
+      "tip": "Say ‘ee’ with rounded lips, as in ‘über’ or ‘Tür’."
+    },
+    {
+      "id": "ö",
+      "name": "Ö",
+      "patterns": ["ö"],
+      "difficulty": "hard",
+      "description": "Mid front rounded vowel.",
+      "tip": "Say ‘eh’ with rounded lips, as in ‘schön’ or ‘Öl’."
+    },
+    {
+      "id": "ä",
+      "name": "Ä",
+      "patterns": ["ä"],
+      "difficulty": "medium",
+      "description": "Open front vowel, between English ‘a’ and ‘e’.",
+      "tip": "Open your mouth more than for ‘e’, as in ‘Mädchen’."
+    },
+    {
+      "id": "eu_äu",
+      "name": "EU / ÄU",
+      "patterns": ["eu", "äu"],
+      "difficulty": "hard",
+      "description": "Diphthong /ɔʏ/ — ‘oy’ without a true English match.",
+      "tip": "Glide from ‘e’ to rounded ‘ü’: ‘Deutsch’, ‘Häuser’."
+    },
+    {
+      "id": "r",
+      "name": "R (German)",
+      "patterns": ["r"],
+      "difficulty": "medium",
+      "description": "Often uvular or fricative in standard German.",
+      "tip": "Gargle lightly at the back of the throat, or use a light tapped ‘r’."
+    },
+    {
+      "id": "pf",
+      "name": "PF",
+      "patterns": ["pf"],
+      "difficulty": "medium",
+      "description": "Consonant cluster at word start.",
+      "tip": "Release ‘p’ straight into ‘f’: ‘Pferd’, ‘Kopf’."
+    },
+    {
+      "id": "z",
+      "name": "Z (=/ts/)",
+      "patterns": ["\\bz"],
+      "difficulty": "medium",
+      "description": "German ‘z’ is /ts/, not /z/.",
+      "tip": "Say ‘ts’ as in ‘Zeit’, ‘Sitz’."
+    },
+    {
+      "id": "ß_ss",
+      "name": "ß / ss",
+      "patterns": ["ß", "ss"],
+      "difficulty": "easy",
+      "description": "Voiceless /s/ — lengthens the preceding vowel with ß.",
+      "tip": "Sharp ‘s’: ‘Straße’, ‘müssen’."
+    },
+    {
+      "id": "long_vowel",
+      "name": "Long vowels",
+      "patterns": ["aa", "ee", "oo", "ie", "äh", "öh", "üh"],
+      "difficulty": "medium",
+      "description": "Double letters or umlaut + h mark length.",
+      "tip": "Hold the vowel longer before the next consonant."
+    }
+  ],
+  "phoneme_hints": [
+    {
+      "condition": { "expected_contains": "ː", "heard_lacks": "ː" },
+      "template": "Long vowel in '{word}' — stretch the vowel sound longer."
+    },
+    {
+      "condition": { "expected_contains": "ʃ", "heard_lacks": "ʃ" },
+      "template": "Watch the 'sch' sound in '{word}'."
+    },
+    {
+      "condition": { "default": true },
+      "template": "Focus on the vowels and consonants in '{word}'."
+    }
+  ]
+}

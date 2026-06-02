@@ -1,0 +1,301 @@
+{
+  "default_language": "de",
+  "whisper": {
+    "language_prompt": "Deutsche Sprache, klar gesprochen.",
+    "prompt_prefix": "Der Lernende spricht folgenden deutschen Satz:",
+    "vad_parameters": {
+      "min_silence_duration_ms": 400,
+      "speech_pad_ms": 200
+    }
+  },
+  "languages": [
+    {
+      "code": "de",
+      "name": "German",
+      "whisper_code": "de",
+      "phonemizer_code": "de"
+    }
+  ],
+  "difficulties": [
+    { "id": "easy", "label": "Easy", "badge_class": "emerald", "order": 0 },
+    { "id": "medium", "label": "Medium", "badge_class": "amber", "order": 1 },
+    { "id": "hard", "label": "Hard", "badge_class": "rose", "order": 2 }
+  ],
+  "scoring": {
+    "weights": {
+      "text": 0.45,
+      "pronunciation": 0.35,
+      "audio": 0.2
+    },
+    "thresholds": {
+      "excellent_overall": 85,
+      "good_overall": 60,
+      "low_text": 50,
+      "low_pronunciation": 75,
+      "low_audio": 65,
+      "high_audio": 85,
+      "high_pronunciation": 75,
+      "phoneme_distance": 0.15,
+      "min_words_in_transcript": 2
+    },
+    "limits": {
+      "max_feedback_items": 6,
+      "max_tips": 8,
+      "max_word_errors": 8,
+      "max_phoneme_issues": 6,
+      "max_struggled_sounds_in_feedback": 2
+    }
+  },
+  "recording": {
+    "max_seconds": 0
+  },
+  "word_alignment_status": [
+    {
+      "id": "correct",
+      "label": "Correct",
+      "expected_style": "bg-emerald-500/25 text-emerald-100 ring-emerald-500/40",
+      "heard_style": "text-emerald-200/80"
+    },
+    {
+      "id": "wrong",
+      "label": "Wrong",
+      "expected_style": "bg-rose-500/30 text-rose-100 ring-rose-500/50 line-through",
+      "heard_style": "text-amber-200"
+    },
+    {
+      "id": "missing",
+      "label": "Missing",
+      "expected_style": "bg-rose-500/20 text-rose-200 border-dashed border-rose-400",
+      "heard_style": "text-white/30 italic"
+    },
+    {
+      "id": "extra",
+      "label": "Extra",
+      "expected_style": "hidden",
+      "heard_style": "bg-amber-500/25 text-amber-200 ring-amber-500/40"
+    }
+  ],
+  "feedback_categories": [
+    {
+      "id": "encouragement",
+      "icon": "✦",
+      "label": "Coach",
+      "border_class": "border-cyan-500/30",
+      "bg_class": "bg-cyan-500/10"
+    },
+    {
+      "id": "vocabulary",
+      "icon": "Aa",
+      "label": "Words",
+      "border_class": "border-violet-500/30",
+      "bg_class": "bg-violet-500/10"
+    },
+    {
+      "id": "pronunciation",
+      "icon": "♫",
+      "label": "Sounds",
+      "border_class": "border-rose-500/30",
+      "bg_class": "bg-rose-500/10"
+    },
+    {
+      "id": "rhythm",
+      "icon": "∿",
+      "label": "Rhythm",
+      "border_class": "border-amber-500/30",
+      "bg_class": "bg-amber-500/10"
+    }
+  ],
+  "feedback_rules": [
+    {
+      "id": "encouragement_excellent",
+      "priority": 1,
+      "category": "encouragement",
+      "condition": { "overall_gte": "{threshold.excellent_overall}" },
+      "title": "{labels.feedback.excellent_title}",
+      "message": "{labels.feedback.excellent_message}"
+    },
+    {
+      "id": "encouragement_good",
+      "priority": 1,
+      "category": "encouragement",
+      "condition": {
+        "overall_gte": "{threshold.good_overall}",
+        "overall_lt": "{threshold.excellent_overall}"
+      },
+      "title": "{labels.feedback.good_title}",
+      "message": "{labels.feedback.good_message}"
+    },
+    {
+      "id": "encouragement_low",
+      "priority": 1,
+      "category": "encouragement",
+      "condition": { "overall_lt": "{threshold.good_overall}" },
+      "title": "{labels.feedback.keep_going_title}",
+      "message": "{labels.feedback.keep_going_message}"
+    },
+    {
+      "id": "vocabulary_substitution",
+      "priority": 2,
+      "category": "vocabulary",
+      "condition": { "has_substitution": true },
+      "title": "{labels.feedback.substitution_title}",
+      "message": "{labels.feedback.substitution_message}"
+    },
+    {
+      "id": "vocabulary_missing",
+      "priority": 2,
+      "category": "vocabulary",
+      "condition": { "has_missing": true },
+      "title": "{labels.feedback.missing_title}",
+      "message": "{labels.feedback.missing_message}"
+    },
+    {
+      "id": "vocabulary_low_text",
+      "priority": 3,
+      "category": "vocabulary",
+      "condition": {
+        "text_score_lt": "{threshold.low_text}",
+        "has_substitution": false,
+        "has_missing": false
+      },
+      "title": "{labels.feedback.structure_title}",
+      "message": "{labels.feedback.structure_message}"
+    },
+    {
+      "id": "pronunciation_struggled",
+      "priority": 2,
+      "category": "pronunciation",
+      "condition": { "has_struggled_sound": true },
+      "title": "{labels.feedback.sound_practice_title}",
+      "message": "{labels.feedback.sound_practice_message}",
+      "repeat_per": "struggled_sound"
+    },
+    {
+      "id": "pronunciation_phoneme",
+      "priority": 3,
+      "category": "pronunciation",
+      "condition": { "has_phoneme_issue": true },
+      "title": "{labels.feedback.phoneme_title}",
+      "message": "{phoneme_hint}",
+      "repeat_per": "phoneme_issue"
+    },
+    {
+      "id": "pronunciation_watch",
+      "priority": 4,
+      "category": "pronunciation",
+      "condition": {
+        "pron_score_lt": "{threshold.low_pronunciation}",
+        "has_unstruggled_hard_sound": true
+      },
+      "title": "{labels.feedback.watch_sound_title}",
+      "message": "{labels.feedback.watch_sound_message}",
+      "repeat_per": "unstruggled_hard_sound"
+    },
+    {
+      "id": "rhythm_low",
+      "priority": 3,
+      "category": "rhythm",
+      "condition": { "audio_score_lt": "{threshold.low_audio}" },
+      "title": "{labels.feedback.rhythm_low_title}",
+      "message": "{labels.feedback.rhythm_low_message}"
+    },
+    {
+      "id": "rhythm_high",
+      "priority": 5,
+      "category": "rhythm",
+      "condition": {
+        "audio_score_gte": "{threshold.high_audio}",
+        "pron_score_gte": "{threshold.high_pronunciation}"
+      },
+      "title": "{labels.feedback.rhythm_high_title}",
+      "message": "{labels.feedback.rhythm_high_message}"
+    }
+  ],
+  "tip_rules": [
+    {
+      "id": "no_speech",
+      "condition": { "transcript_too_short": true },
+      "message": "{labels.tips.no_speech}"
+    },
+    {
+      "id": "missing_words",
+      "condition": { "has_missing": true },
+      "message": "{labels.tips.missing_words}"
+    },
+    {
+      "id": "substitution",
+      "condition": { "has_substitution": true },
+      "message": "{labels.tips.substitution}"
+    },
+    {
+      "id": "phoneme",
+      "condition": { "has_phoneme_issue": true },
+      "message": "{phoneme_hint}"
+    },
+    {
+      "id": "low_text",
+      "condition": { "text_score_lt": "{threshold.low_text}" },
+      "message": "{labels.tips.low_text}"
+    },
+    {
+      "id": "low_audio",
+      "condition": { "audio_score_lt": "{threshold.low_audio}" },
+      "message": "{labels.tips.low_audio}"
+    },
+    {
+      "id": "excellent",
+      "condition": {
+        "pron_score_gte": "{threshold.high_pronunciation}",
+        "text_score_gte": "{threshold.high_pronunciation}"
+      },
+      "message": "{labels.tips.excellent}"
+    }
+  ],
+  "labels": {
+    "feedback": {
+      "excellent_title": "Excellent progress",
+      "excellent_message": "You matched {correct_count} word(s) well. Your pronunciation is very close to the reference — keep practicing with longer sentences.",
+      "good_title": "Good effort",
+      "good_message": "You got {correct_count} word(s) right. Focus on the highlighted words below and listen to the reference once more before re-recording.",
+      "keep_going_title": "Keep going",
+      "keep_going_message": "This sentence has {difficult_sounds_count} tricky sound(s) in {language_name}. Break it into smaller chunks, hear the reference, then record again slowly.",
+      "substitution_title": "Word mix-up: «{first_expected}»",
+      "substitution_message": "You said something closer to «{first_heard}». Compare the highlighted sentence — stress each syllable of «{first_expected}» while listening to the reference voice.",
+      "missing_title": "Missing words",
+      "missing_message": "You skipped: {missing_words_list}. Read the full sentence aloud once before recording, pausing briefly at each comma or clause.",
+      "structure_title": "Sentence structure",
+      "structure_message": "Your words diverged quite a bit from the target. Try shadowing: play the reference and speak along at the same speed.",
+      "sound_practice_title": "Practice: {sound_name}",
+      "sound_practice_message": "The word «{sound_example_word}» uses {sound_name} — {sound_practice_tip}",
+      "phoneme_title": "Sound in «{phoneme_word}»",
+      "watch_sound_title": "Watch for {sound_name}",
+      "watch_sound_message": "This sentence includes {sound_name} ({sound_description}). {sound_practice_tip}",
+      "rhythm_low_title": "Match the rhythm",
+      "rhythm_low_message": "Your timing differed from the reference. Replay the reference, clap the beat of each word, then record while mimicking that pace.",
+      "rhythm_high_title": "Natural flow",
+      "rhythm_high_message": "Your rhythm matched the reference well — this helps you sound more natural."
+    },
+    "tips": {
+      "no_speech": "We could not hear clear speech. Move closer to the mic and try again.",
+      "missing_words": "You dropped word(s): {missing_words_list}. Try speaking slightly slower.",
+      "substitution": "«{first_expected}» was heard as «{first_heard}». Focus on that word's pronunciation.",
+      "low_text": "Read the sentence aloud once more before recording, matching each word.",
+      "low_audio": "Match the rhythm and pacing of the reference voice more closely.",
+      "excellent": "Great job! Your pronunciation is close to the reference."
+    },
+    "errors": {
+      "transcript_too_short": "Could not hear enough speech. Please record again clearly."
+    }
+  },
+  "difficulty_badge_styles": {
+    "emerald": "bg-emerald-500/20 text-emerald-300",
+    "amber": "bg-amber-500/20 text-amber-300",
+    "rose": "bg-rose-500/20 text-rose-300",
+    "default": "bg-white/10 text-white/70"
+  },
+  "score_ring_colors": [
+    { "min": 80, "color": "#34d399" },
+    { "min": 60, "color": "#fbbf24" },
+    { "min": 0, "color": "#f472b6" }
+  ]
+}

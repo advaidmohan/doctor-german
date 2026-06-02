@@ -1,0 +1,49 @@
+{
+  "voices": [
+    {
+      "id": "de-female-1",
+      "name": "Katja",
+      "gender": "female",
+      "locale": "de-DE",
+      "edge_voice": "de-DE-KatjaNeural",
+      "color": "#22d3ee",
+      "preview_text": ""
+    },
+    {
+      "id": "de-female-2",
+      "name": "Amala",
+      "gender": "female",
+      "locale": "de-DE",
+      "edge_voice": "de-DE-AmalaNeural",
+      "color": "#a78bfa",
+      "preview_text": ""
+    },
+    {
+      "id": "de-male-1",
+      "name": "Conrad",
+      "gender": "male",
+      "locale": "de-DE",
+      "edge_voice": "de-DE-ConradNeural",
+      "color": "#34d399",
+      "preview_text": ""
+    },
+    {
+      "id": "de-male-2",
+      "name": "Killian",
+      "gender": "male",
+      "locale": "de-DE",
+      "edge_voice": "de-DE-KillianNeural",
+      "color": "#f472b6",
+      "preview_text": ""
+    },
+    {
+      "id": "de-male-3",
+      "name": "Florian",
+      "gender": "male",
+      "locale": "de-DE",
+      "edge_voice": "de-DE-FlorianMultilingualNeural",
+      "color": "#fbbf24",
+      "preview_text": ""
+    }
+  ]
+}
